@@ -154,8 +154,13 @@ const AdventuresPage = () => {
                     <Link
                       href="/contact-us"
                       aria-label={`Book ${trip.name}`}
-                      className="rounded-lg bg-secondary px-4 py-2 text-xs font-light text-accent transition-opacity hover:opacity-85">
-                      Book Trip →
+                      className="group mt-8 inline-flex items-center gap-2 rounded-full border border-secondary px-7 py-3 text-sm font-light text-secondary transition-colors duration-300 hover:bg-secondary hover:text-accent">
+                      Book Trip
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
                     </Link>
                   </div>
                 </div>
