@@ -48,7 +48,7 @@ const trips = [
     type: "Water",
     level: "Easy",
     duration: "Half day",
-    image: "/Adventures/kayaking.png",
+    image: "/Adventures/kayakingg.png",
   },
 ];
 
