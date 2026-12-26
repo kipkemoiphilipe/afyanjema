@@ -124,28 +124,13 @@ const FooterContainer = () => {
                 transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}>
                 <Link
                   href="/contact-us"
-                  className="group relative my-3 flex w-full items-center justify-center gap-2 overflow-hidden rounded-lg border border-secondary bg-secondary px-4 py-2 text-sm font-medium uppercase tracking-widest text-accent transition-all duration-300 hover:shadow-lg active:scale-95 md:min-w-[200px] md:px-8 md:py-3 md:text-base">
-                  {/* Fill that slides in from the left */}
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full border border-secondary px-7 py-3 text-sm font-light text-secondary transition-colors duration-300 hover:bg-secondary hover:text-accent">
+                  Explore Upcomming Events
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 -translate-x-full bg-accent transition-transform duration-500 ease-out group-hover:translate-x-0"
-                  />
-                  <span className="relative z-10 transition-colors duration-300 group-hover:text-secondary">
-                    Book Now
+                    className="transition-transform group-hover:translate-x-1">
+                    →
                   </span>
-                  {/* Arrow that slides in */}
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="relative z-10 -ml-2 h-4 w-0 -translate-x-2 text-secondary opacity-0 transition-all duration-500 ease-out group-hover:ml-0 group-hover:w-4 group-hover:translate-x-0 group-hover:opacity-100">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
                 </Link>
               </motion.div>
             </div>
