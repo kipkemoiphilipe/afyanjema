@@ -30,7 +30,7 @@ const HeaderContainer = () => {
       animate={{ y: hidden && !isMenuOpen ? -100 : 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
       className="headercontainer fixed left-0 top-0 z-50 flex h-20 w-full items-center justify-center bg-primary/80 backdrop-blur-md">
-      <div className="flex h-full w-full max-w-7xl items-center justify-between px-4">
+      <div className="flex h-full w-full max-w-7xl items-center justify-between px-4 ">
         <LogoComponent />
 
         <BigScreenNav />
@@ -40,7 +40,7 @@ const HeaderContainer = () => {
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
-          className="block rounded-full bg-secondary p-2 text-primary hover:cursor-pointer lg:hidden">
+          className="ml-auto block rounded-full bg-secondary p-2 text-primary hover:cursor-pointer lg:hidden">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="h-6 w-6"

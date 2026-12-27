@@ -120,7 +120,7 @@ const ToursPage = () => {
         {/* Destinations */}
         <section className="mx-auto max-w-7xl px-5 py-16">
           <h2 className="font-montserrat text-3xl font-light tracking-tight text-font-primary md:text-4xl">
-            Popular{" "}
+            Our Top{" "}
             <span className="font-semibold text-secondary">destinations.</span>
           </h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

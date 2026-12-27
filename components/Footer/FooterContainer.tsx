@@ -1,85 +1,46 @@
 "use client";
 
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-
-import { motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
-  RiTeamLine,
+  RiFacebookCircleLine,
+  RiInstagramLine,
   RiMailLine,
+  RiMapPinLine,
   RiPhoneLine,
   RiWhatsappLine,
-  RiFacebookCircleLine,
-  RiMapPinLine,
 } from "react-icons/ri";
-import {
-  FaHiking,
-  FaCampground,
-  FaRoute,
-  FaDumbbell,
-  FaShuttleVan,
-} from "react-icons/fa";
+import { fadeUp, stagger, textTransition } from "@/lib/animations";
 
-// Shared variants
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0 },
-};
-
-const slideLeft = {
-  hidden: { opacity: 0, x: -32 },
-  show: { opacity: 1, x: 0 },
-};
-
-const slideRight = {
-  hidden: { opacity: 0, x: 32 },
-  show: { opacity: 1, x: 0 },
-};
-
-const iconPop = {
-  hidden: { opacity: 0, scale: 0.6 },
-  show: { opacity: 1, scale: 1 },
-};
-
-// TODO: confirm these with the client (taken from the company profile)
-const contact = {
-  email: "mailto:abdiindire@gmail.com",
-  phone: "tel:+254725686129",
-  whatsapp: "https://wa.me/254725686129",
-  facebook: "https://facebook.com/your-page", // placeholder
-};
-
-const connectLinks = [
-  { label: "Email", href: contact.email, icon: RiMailLine, external: false },
-  { label: "Phone", href: contact.phone, icon: RiPhoneLine, external: false },
+// TODO: confirm contacts and add the real social pages
+const socials = [
   {
     label: "WhatsApp",
-    href: contact.whatsapp,
+    href: "https://wa.me/254725686129",
     icon: RiWhatsappLine,
-    external: true,
   },
   {
     label: "Facebook",
-    href: contact.facebook,
+    href: "https://facebook.com/your-page",
     icon: RiFacebookCircleLine,
-    external: true,
   },
+  {
+    label: "Instagram",
+    href: "https://instagram.com/your-page",
+    icon: RiInstagramLine,
+  },
+  { label: "Email", href: "mailto:abdiindire@gmail.com", icon: RiMailLine },
+  { label: "Phone", href: "tel:+254725686129", icon: RiPhoneLine },
 ];
 
 const services = [
-  { label: "Hiking & Camping", href: "/adventures", icon: FaHiking },
-  { label: "Tours & Local Guides", href: "/tours-and-travel", icon: FaRoute },
-  {
-    label: "Gym Training & Bootcamps",
-    href: "/fitness-and-team-building",
-    icon: FaDumbbell,
-  },
-  {
-    label: "Team Building",
-    href: "/fitness-and-team-building#team-building",
-    icon: RiTeamLine,
-  },
-  { label: "Camping Gear Hire", href: "/hire#camping", icon: FaCampground },
-  { label: "Tourist Transport", href: "/hire#transport", icon: FaShuttleVan },
+  { label: "Hiking & Camping", href: "/adventures" },
+  { label: "Tours & Local Guides", href: "/tours-and-travel" },
+  { label: "Gym Training & Bootcamps", href: "/fitness-and-team-building" },
+  { label: "Team Building", href: "/fitness-and-team-building#team-building" },
+  { label: "Camping Gear Hire", href: "/hire#camping" },
+  { label: "Tourist Transport", href: "/hire#transport" },
 ];
 
 const quickLinks = [
@@ -90,205 +51,150 @@ const quickLinks = [
   { label: "Contact", href: "/contact-us" },
 ];
 
-const FooterContainer = () => {
+const subscribe = () => () => {};
+
+const item = { variants: fadeUp, transition: textTransition };
+
+const LinkColumn = ({
+  title,
+  links,
+}: {
+  title: string;
+  links: typeof quickLinks;
+}) => (
+  <motion.nav {...item} aria-label={title}>
+    <h3 className="font-montserrat text-sm font-medium uppercase tracking-[0.2em] text-secondary">
+      {title}
+    </h3>
+    <ul className="mt-4 space-y-2.5">
+      {links.map(({ label, href }) => (
+        <li key={label}>
+          <Link
+            href={href}
+            className="text-sm font-light text-font-primary transition-colors duration-200 hover:text-secondary hover:underline hover:underline-offset-4">
+            {label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </motion.nav>
+);
+
+const words = ["Adventure?", "Fitness Journey?", "Fun Activity?"];
+
+const RotatingWord = () => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(
+      () => setIndex((i) => (i + 1) % words.length),
+      2500,
+    );
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <footer className="footercontainer flex w-full items-center justify-center   bg-primary">
-      <section className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center px-4">
-        {/* CTA banner */}
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span
+        key={words[index]}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -12 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="inline-block font-semibold text-secondary">
+        {words[index]}
+      </motion.span>
+    </AnimatePresence>
+  );
+};
+
+const FooterContainer = () => {
+  // Fixed year during prerender, the visitor's current year in the browser
+  const year = useSyncExternalStore(
+    subscribe,
+    () => new Date().getFullYear(),
+    () => 2026,
+  );
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <footer className="w-full bg-primary font-poppins">
         <motion.div
-          className="my-5 w-full overflow-hidden rounded-2xl border border-secondary/20 bg-white shadow-lg md:h-50"
-          initial={{ opacity: 0, y: 32, scale: 0.97 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}>
-          <div className="flex h-full flex-col items-center justify-center px-5 py-5 font-poppins md:flex-row md:justify-between md:px-10">
-            <motion.h3
-              className="mb-5 mt-3 w-full self-center text-3xl font-bold tracking-tight text-font-primary md:my-0 md:w-1/2 md:text-5xl"
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.3 }}
-              transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}>
-              Ready for Your Next <br />
-              <span className="font-semibold text-secondary/90 md:text-4xl">
-                Adventure?
-              </span>
-              <span className="mt-3 block h-1 w-16 rounded-full bg-secondary" />
-            </motion.h3>
-
-            <div className="flex w-full items-center justify-center md:w-1/3 md:justify-end">
-              <motion.div
-                className="w-[80%] md:w-auto"
-                initial={{ opacity: 0, scale: 0.85 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}>
-                <Link
-                  href="/contact-us"
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full border border-secondary px-7 py-3 text-sm font-light text-secondary transition-colors duration-300 hover:bg-secondary hover:text-accent">
-                  Explore Upcomming Events
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Main footer columns */}
-        <div className="mt-5 flex w-full flex-col-reverse md:min-h-50 md:flex-row">
-          {/* Left: identity + connect */}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={stagger}
+          className="mx-auto w-full max-w-7xl px-5 pt-14">
+          {/* Call to action */}
           <motion.div
-            className="my-3 flex w-full flex-col space-y-5 px-2 md:w-1/2 md:px-3"
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: false, amount: 0.3 }}
-            variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
-            <motion.div
-              className="flex flex-col space-y-1"
-              variants={slideLeft}
-              transition={{ duration: 0.6, ease: "easeOut" }}>
-              <h3 className="text-xl font-bold text-secondary">
-                AFYA NJEMA{" "}
-                <span className="font-light text-font-primary">
-                  Fitness & Adventure
-                </span>
-              </h3>
-              <span className="max-w-sm font-light text-font-primary">
-                Hiking, camping, tours, fitness and hire services for
-                individuals, families and teams.
+            {...item}
+            className="flex flex-col items-start justify-between gap-6 border-b border-secondary/20 pb-10 md:flex-row md:items-center">
+            <h2 className="font-montserrat text-3xl font-light tracking-tight text-font-primary md:text-4xl">
+              Ready for your next
+              {/* Own line, so the changing length doesn't shift the layout */}
+              <span className="block min-h-[1.25em]">
+                <RotatingWord />
               </span>
-              <span className="flex items-center gap-1.5 pt-1 text-sm uppercase text-font-primary">
+            </h2>
+            <Link
+              href="/#events"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-secondary px-7 py-3 text-sm font-light text-secondary transition-colors duration-300 hover:bg-secondary hover:text-accent">
+              Explore Upcoming Events
+              <span
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </motion.div>
+
+          <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Identity and social buttons */}
+            <motion.div {...item} className="sm:col-span-2">
+              <h3 className="font-montserrat text-xl text-font-primary">
+                <span className="font-bold">AFYA</span>{" "}
+                <span className="font-light">NJEMA</span>
+              </h3>
+              <p className="mt-3 max-w-sm text-sm font-light leading-relaxed text-font-primary/80">
+                Fun, fitness and adventure for individuals, families and teams
+                across East Africa.
+              </p>
+              <p className="mt-3 flex items-center gap-1.5 text-sm font-light text-font-primary">
                 <RiMapPinLine
                   className="size-4 text-secondary"
                   aria-hidden="true"
                 />
                 Nairobi, Kenya
-              </span>
-            </motion.div>
-
-            <motion.div
-              className="flex flex-col space-y-3"
-              variants={slideLeft}
-              transition={{ duration: 0.6, ease: "easeOut" }}>
-              <h3 className="text-xl font-bold text-font-primary">
-                Get In Touch
-              </h3>
-              <ul className="flex flex-row space-x-1.5">
-                {connectLinks.map(({ label, href, icon: Icon, external }) => (
-                  <motion.li
-                    key={label}
-                    className="group relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-secondary transition-colors duration-300 hover:bg-secondary"
-                    variants={iconPop}
-                    transition={{ duration: 0.4, ease: "easeOut" }}>
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {socials.map(({ label, href, icon: Icon }) => (
+                  <li key={label}>
                     <a
                       href={href}
                       aria-label={label}
-                      className="flex h-full w-full items-center justify-center"
-                      {...(external
+                      {...(href.startsWith("https")
                         ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}>
-                      <Icon className="size-5 text-secondary transition-transform duration-500 group-hover:scale-110 group-hover:text-secondary" />
+                        : {})}
+                      className="flex size-10 items-center justify-center rounded-full border border-secondary text-secondary transition-colors duration-300 hover:bg-secondary hover:text-accent">
+                      <Icon className="size-5" aria-hidden="true" />
                     </a>
-
-                    {/* Animated circular border */}
-                    <svg
-                      viewBox="0 0 100 100"
-                      className="pointer-events-none absolute -inset-0.5 h-[calc(100%+4px)] w-[calc(100%+4px)] -rotate-90"
-                      fill="none"
-                      aria-hidden="true">
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="47"
-                        pathLength="100"
-                        strokeWidth="5"
-                        strokeLinecap="round"
-                        className="stroke-secondary [stroke-dasharray:100] [stroke-dashoffset:100] transition-[stroke-dashoffset] duration-700 ease-in-out group-hover:[stroke-dashoffset:0]"
-                      />
-                    </svg>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          </motion.div>
-
-          {/* Right: services + quick links */}
-          <motion.div
-            className="flex w-full flex-row justify-between space-x-5 px-2 font-poppins md:w-1/2 md:justify-end md:px-5"
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: false, amount: 0.3 }}
-            variants={{ show: { transition: { staggerChildren: 0.15 } } }}>
-            <motion.div
-              className="my-3"
-              variants={slideRight}
-              transition={{ duration: 0.6, ease: "easeOut" }}>
-              <h3 className="mb-4 text-lg font-medium text-secondary">
-                Services
-              </h3>
-              <ul className="space-y-1.5 text-sm font-light text-font-primary">
-                {services.map(({ label, href, icon: Icon }) => (
-                  <motion.li
-                    key={label}
-                    variants={fadeUp}
-                    transition={{ duration: 0.4, ease: "easeOut" }}>
-                    <Link
-                      href={href}
-                      className="group flex items-center space-x-2 transition-colors duration-200 hover:text-secondary">
-                      <Icon
-                        className="shrink-0 text-secondary transition-transform duration-300 group-hover:scale-125"
-                        aria-hidden="true"
-                      />
-                      <span>{label}</span>
-                    </Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </motion.div>
 
-            <motion.div
-              className="my-3 min-w-24"
-              variants={slideRight}
-              transition={{ duration: 0.6, ease: "easeOut" }}>
-              <h3 className="mb-4 text-base font-medium text-secondary md:text-lg">
-                Quick Links
-              </h3>
-              <ul className="space-y-2 pl-2 text-sm font-light text-font-primary">
-                {quickLinks.map((link) => (
-                  <motion.li
-                    key={link.label}
-                    variants={fadeUp}
-                    transition={{ duration: 0.4, ease: "easeOut" }}>
-                    <Link
-                      href={link.href}
-                      className="group relative inline-block pb-0.5 text-font-primary transition-colors duration-200 hover:text-secondary/70">
-                      {link.label}
-                      <span className="absolute bottom-0 left-0 h-px w-0 bg-secondary transition-all duration-300 group-hover:w-full group-hover:bg-secondary" />
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          </motion.div>
-        </div>
+            <LinkColumn title="Services" links={services} />
+            <LinkColumn title="Quick Links" links={quickLinks} />
+          </div>
 
-        {/* Copyright */}
-        <motion.div
-          className="mt-4 flex h-10 w-full flex-row items-center justify-center space-x-1 border-t border-secondary/20"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}>
-          <span className="text-xs text-font-primary">
-            &copy; 2026 AFYA NJEMA
-          </span>
-          <span className="text-xs text-secondary">All Rights Reserved</span>
+          <motion.p
+            {...item}
+            className="border-t border-secondary/20 py-5 text-center text-xs font-light text-font-primary">
+            © {year} Afya Njema. All rights reserved.
+          </motion.p>
         </motion.div>
-      </section>
-    </footer>
+      </footer>
+    </MotionConfig>
   );
 };
 

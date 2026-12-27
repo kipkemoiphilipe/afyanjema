@@ -15,7 +15,7 @@ const events = [
     date: "2027-01-16",
     label: "16 Jan 2027",
     tag: "Hiking",
-    href: "/adventures",
+    href: "/contact-us",
     image: "/Events/mtlongonot.png",
   },
   {
@@ -24,7 +24,7 @@ const events = [
     date: "2027-01-30",
     label: "30 Jan 2027",
     tag: "Bootcamp",
-    href: "/fitness-and-team-building",
+    href: "/contact-us",
     image: "/Events/karura.png",
   },
   {
@@ -33,7 +33,7 @@ const events = [
     date: "2027-02-13",
     label: "13 Feb 2027",
     tag: "Camping",
-    href: "/adventures",
+    href: "/contact-us",
     image: "/Events/suswa.png",
   },
   {
@@ -42,7 +42,7 @@ const events = [
     date: "2027-02-27",
     label: "27 Feb 2027",
     tag: "Team Building",
-    href: "/fitness-and-team-building#team-building",
+    href: "/contact-us",
     image: "/Events/team.png",
   },
   {
@@ -51,7 +51,7 @@ const events = [
     date: "2027-03-13",
     label: "13 Mar 2027",
     tag: "Adventure",
-    href: "/adventures",
+    href: "/contact-us",
     image: "/Events/mt-kenya.png",
   },
   {
@@ -60,7 +60,7 @@ const events = [
     date: "2027-03-27",
     label: "27 Mar 2027",
     tag: "Adventure",
-    href: "/adventures",
+    href: "/contact-us",
     image: "/Events/kilimanjaro.png",
   },
 ];
@@ -145,8 +145,8 @@ const UpcomingEvents = () => {
                   <Link
                     href={event.href}
                     aria-label={`View more about ${event.name}`}
-                    className="group mt-8 inline-flex items-center gap-2 rounded-full border border-secondary px-7 py-3 text-sm font-light text-secondary transition-colors duration-300 hover:bg-secondary hover:text-accent">
-                    Details
+                    className="group mt-8 inline-flex items-center gap-2 rounded-full border border-secondary px-7 py-2 text-sm font-light text-secondary transition-colors duration-300 hover:bg-secondary hover:text-accent">
+                    Request details
                     <span
                       aria-hidden="true"
                       className="transition-transform group-hover:translate-x-1">
