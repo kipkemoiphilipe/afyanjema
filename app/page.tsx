@@ -1,6 +1,8 @@
 import About from "@/components/Body/About/About";
 // import FeaturedProjects from "@/components/Body/Featured/FeaturedProjects";
 import HeroMain from "@/components/Body/Hero/HeroMain";
+import PastExperiences from "@/components/Body/PastExperiences/PastExperience";
+import Reviews from "@/components/Body/Review/Reviews";
 import Services from "@/components/Body/Services/Services";
 import UpcomingEvents from "@/components/Body/UpcommingEvents/UpcommingEvents";
 import WhyChooseUs from "@/components/Body/WhyUs/WhyChooseUs";
@@ -13,8 +15,10 @@ export default function Home() {
       <HeroMain />
       <About />
       <Services />
+      <PastExperiences />
       <UpcomingEvents />
       <WhyChooseUs />
+      <Reviews />
       {/*
       <WhatWeDo />
       <FeaturedProjects />

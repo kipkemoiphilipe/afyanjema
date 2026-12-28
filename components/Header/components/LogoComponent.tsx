@@ -18,12 +18,12 @@ export default function LogoComponent() {
           <Image
             src="/Logo/logo.png"
             alt="Afya Njema logo"
-            width={48}
-            height={48}
+            width={50}
+            height={50}
             priority
             className="h-11 w-11 shrink-0 rounded-full object-contain p-1 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none sm:h-13 sm:w-13"
           />
-          <span className="whitespace-nowrap text-base tracking-tight text-font-primary transition-colors duration-200 group-hover:text-secondary">
+          <span className="whitespace-nowrap text-xl tracking-tight text-red-600 transition-colors duration-200 group-hover:text-secondary">
             <span className="font-bold">AFYA</span>{" "}
             <span className="font-light">NJEMA</span>
           </span>
