@@ -40,7 +40,7 @@ const reviews: Review[] = [
   {
     quote:
       "On the mountain I saw the beauty of God's creation, the trees, the rocks, the fresh air. It reminded me to protect nature and keep greening our land.\nNamanga taught me that when we are united, even a high mountain becomes easy.\n\nCredits to Afya Njema Adventures",
-    name: "Rachel",
+    name: "Rachel Matheka",
     role: "Hiker",
     service: "Hiking & Camping",
   },
