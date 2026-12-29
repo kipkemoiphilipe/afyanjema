@@ -37,6 +37,13 @@ const reviews: Review[] = [
     role: "Guide",
     service: "Hiking & Camping",
   },
+  {
+    quote:
+      "On the mountain I saw the beauty of God's creation, the trees, the rocks, the fresh air. It reminded me to protect nature and keep greening our land.\nNamanga taught me that when we are united, even a high mountain becomes easy.\n\nCredits to Afya Njema Adventures",
+    name: "Rachel",
+    role: "Hiker",
+    service: "Hiking & Camping",
+  },
 ];
 
 const Reviews = () => {
@@ -66,7 +73,7 @@ const Reviews = () => {
           </motion.h1>
         </motion.div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {reviews.map(({ quote, name, role, service, image }) => (
             <motion.figure
               key={name}

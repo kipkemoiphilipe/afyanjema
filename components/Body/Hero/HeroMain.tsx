@@ -54,7 +54,7 @@ const HeroMain = () => {
             className="mt-6 max-w-md text-base font-light leading-relaxed text-font-primary/80">
             Join our guided hiking adventures, plan a team building day with
             your colleagues, or discover new places through our tours and travel
-            services, with local guide assistance across East Africa.
+            services, with local guide assistance across East Africa and beyond.
           </motion.p>
 
           <motion.div variants={fadeUp} transition={textTransition}>

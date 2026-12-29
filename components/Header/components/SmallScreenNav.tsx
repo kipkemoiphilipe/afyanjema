@@ -11,7 +11,7 @@ type MenuActionProps = {
 
 const links = [
   { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
+  { name: "About Us", href: "/about-us" },
   { name: "Adventures", href: "/adventures" },
   { name: "Tours & Travel", href: "/tours-and-travel" },
   { name: "Fitness & Teams", href: "/fitness-and-team-building" },

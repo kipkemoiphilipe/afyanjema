@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
@@ -18,6 +19,8 @@ import {
   textTransition,
   viewport,
 } from "@/lib/animations";
+
+const heroWords = ["adventure", "community", "escape"];
 
 const services = [
   {
@@ -91,6 +94,40 @@ const Item = ({
   </motion.div>
 );
 
+const RotatingWord = () => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const id = setInterval(
+      () => setIndex((i) => (i + 1) % heroWords.length),
+      2500,
+    );
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <>
+      <span className="sr-only">adventure, community and escape.</span>
+      {/* Words share one grid cell, so the layout doesn't jump */}
+      <span aria-hidden="true" className="grid font-semibold text-primary">
+        {heroWords.map((word, i) => (
+          <span
+            key={word}
+            className={`col-start-1 row-start-1 transition-all duration-500 ${
+              i === index
+                ? "translate-y-0 opacity-100"
+                : "translate-y-3 opacity-0"
+            }`}>
+            {word}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+};
+
 const Heading = ({
   eyebrow,
   title,
@@ -155,12 +192,11 @@ const AboutPage = () => {
             </Item>
             <Item>
               <h1 className="mt-4 font-montserrat text-4xl font-light leading-tight tracking-tight text-accent md:text-6xl">
-                Where wellness meets{" "}
-                <span className="font-semibold text-primary">adventure.</span>
+                Where wellness meets <RotatingWord />
               </h1>
             </Item>
             <Item className="mt-6 text-base font-light leading-relaxed text-accent/90 md:text-lg">
-              Practical solutions that help people stay healthy, active and
+              Practical solutions that help our clients stay healthy, active and
               connected.
             </Item>
           </Reveal>
@@ -241,7 +277,7 @@ const AboutPage = () => {
         <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-2">
           <Reveal>
             <Heading
-              eyebrow="For Workplaces"
+              eyebrow="For Staff Members in Various Workplaces"
               title="Healthier teams,"
               accent="better days."
             />

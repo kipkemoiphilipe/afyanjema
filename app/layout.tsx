@@ -32,12 +32,12 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-// TODO: replace with the client's confirmed domain
-const siteUrl = "https://afyanjema.co.ke";
-const siteName = "Afya Njema";
-const title = "Afya Njema | Hiking, Camping, Tours & Fitness in East Africa";
+const siteUrl = "https://afyanjemaadventures.com";
+const siteName = "Afya Njema Adventures";
+const title =
+  "Afya Njema Adventures | Hiking & Fitness in East Africa & Beyond";
 const description =
-  "Hiking, camping, tours, local guides, team building, bootcamps and gym training in East Africa, plus camping gear, tourist transport and training equipment for hire.";
+  "Hiking, camping, tours, team building and fitness in East Africa and beyond with Afya Njema. Local guides, bootcamps, transport and gear hire.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -46,33 +46,14 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description,
-  keywords: [
-    "Afya Njema",
-    "hiking in East Africa",
-    "camping in East Africa",
-    "tours and travel East Africa",
-    "local tour guides",
-    "tourist transport hire",
-    "camping gear hire Nairobi",
-    "team building Kenya",
-    "fitness bootcamps Nairobi",
-    "gym training",
-    "corporate wellness Kenya",
-  ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title,
-    description,
-    url: "/",
     siteName,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Afya Njema - Hiking, camping, tours and fitness in East Africa",
+        alt: "Afya Njema Adventures - Hiking, camping, tours and fitness in East Africa and beyond",
       },
     ],
     locale: "en_KE",
@@ -80,9 +61,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
   },
 };
 

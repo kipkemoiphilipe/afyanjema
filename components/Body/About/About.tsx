@@ -83,7 +83,7 @@ const About = () => {
 
           <motion.div variants={fadeUp} transition={textTransition}>
             <Link
-              href="/about"
+              href="/about-us"
               className="group mt-8 inline-flex items-center gap-2 rounded-full border border-secondary px-7 py-3 text-sm font-light text-secondary transition-colors duration-300 hover:bg-secondary hover:text-accent">
               More About Us
               <span

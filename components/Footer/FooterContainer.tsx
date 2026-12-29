@@ -30,7 +30,11 @@ const socials = [
     href: "https://instagram.com/your-page",
     icon: RiInstagramLine,
   },
-  { label: "Email", href: "mailto:abdiindire@gmail.com", icon: RiMailLine },
+  {
+    label: "Email",
+    href: "mailto:info@afyanjemaadventures.com",
+    icon: RiMailLine,
+  },
   { label: "Phone", href: "tel:+254725686129", icon: RiPhoneLine },
 ];
 
@@ -45,7 +49,7 @@ const services = [
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
+  { label: "About Us", href: "/about-us" },
   { label: "Adventures", href: "/adventures" },
   { label: "Hire", href: "/hire" },
   { label: "Contact", href: "/contact-us" },
