@@ -11,6 +11,7 @@ import HeaderContainer from "@/components/Header/HeaderContainer";
 import ScrollToTop from "@/components/utils/ScrollToTop";
 import FooterContainer from "@/components/Footer/FooterContainer";
 import Preloader from "@/components/Preloader/Preloader";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -82,6 +83,7 @@ export default function RootLayout({
         </main>
         <FooterContainer />
       </body>
+      <GoogleAnalytics gaId="G-5Q1ZPP9DK4" />
     </html>
   );
 }
