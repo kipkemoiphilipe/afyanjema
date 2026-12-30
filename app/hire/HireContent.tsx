@@ -27,6 +27,11 @@ const categories = [
         text: "Comfortable packs for day and overnight hikes.",
         image: "/Hire/backpack.png",
       },
+      {
+        name: "Hiking Boots",
+        text: "Sturdy boots with good grip for rough trails.",
+        image: "/Hire/hiking-boots.png",
+      },
     ],
   },
   {
@@ -144,7 +149,8 @@ const HirePage = () => {
                   {category.accent}
                 </span>
               </h2>
-              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div
+                className={`mt-10 grid gap-6 sm:grid-cols-2 ${category.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                 {category.items.map((product) => (
                   <motion.article
                     key={product.name}
