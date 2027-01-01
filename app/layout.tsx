@@ -75,6 +75,31 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${jakarta.variable} ${poppins.variable} ${montserrat.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: "Afya Njema Adventures",
+              url: siteUrl,
+              telephone: "+254725686129",
+              areaServed: ["East Africa", "Kenya", "Tanzania"],
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Nairobi",
+                addressCountry: "KE",
+              },
+              sameAs: [
+                "https://www.facebook.com/afyanjemaadventures/",
+                "https://www.instagram.com/afyanjemaadventures/",
+                "https://www.linkedin.com/company/afyanjemaadventures/",
+                "https://x.com/afyanjemaa",
+                "https://www.pinterest.com/afyanjemaadventures/",
+              ],
+            }),
+          }}
+        />
         <Preloader />
         <HeaderContainer />
         <main className="flex-1 bg-white">
